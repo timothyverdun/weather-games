@@ -3,23 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Guess the city | Weather Games</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="">
 </head>
 <body>
     <header><a href="index.html"><- back to homepage</a></header>
     <main>
-        <h1>Guess the city</h1>
-        <p>based on the current weather, choose which city corresponds to it.</p>
+        <div class="title">
+            <h1>Guess the city</h1>
+            <p>based on the current weather, choose which city corresponds to it.</p>
+        </div>
 
-        <p>Temperature <span id="temperature"></span>°C</p>
-        <p>Is day ? <span id="isday"></span></p>
-        <p>Precipations <span id="precipitation"></span></p>
-        <p>Humidity <span id="humidity"></span>%</p>
-        <p>Wind speed <span id="windspeed"></span>km/h</p>
-        <p>Wind direction <span id="winddirection"></span></p>
+        <div class="city-info">
+            <p>Temperature <span id="temperature"></span>°C</p>
+            <p><span id="isday"></span></p>
+            <p>Precipations <span id="precipitation"></span></p>
+            <p>Humidity <span id="humidity"></span>%</p>
+            <p>Wind speed <span id="windspeed"></span>km/h</p>
+            <p>Wind direction <span id="winddirection">↑</span></p>
+        </div>
         <div id="anwsersBox"></div>
+        <button class="hidden" id="play-button">Rejouer</button>
     </main>
 <style>
     .false-button {
@@ -27,6 +32,16 @@
     }
     .true-button {
         background-color: green;
+    }
+    .hidden{
+        display: none;
+    }
+
+    .city-info {
+        display: flex;
+    }
+    .city-info p {
+        border: 2px solid grey;
     }
 </style>
     <script src="scripts/cityguess.js"></script>

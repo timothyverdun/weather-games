@@ -43,11 +43,20 @@ fetch("citydata.json")
                 console.log(data);
 
                 document.getElementById("temperature").innerHTML = data.temperature_2m
-                document.getElementById("isday").innerHTML = data.is_day
+                let isdaybox = document.getElementById("isday")
+                switch (data.is_day) {
+                    case 0: isdaybox.innerHTML = 'Night';
+                    break;
+                    case 1: isdaybox.innerHTML = 'Day'
+                    break;
+                    default : isdaybox.innerHTML = '-'
+                }
                 document.getElementById("precipitation").innerHTML = data.precipitation
                 document.getElementById("humidity").innerHTML = data.relative_humidity_2m
                 document.getElementById("windspeed").innerHTML = data.wind_speed_10m
-                document.getElementById("winddirection").innerHTML = data.wind_direction_10m
+                let winddirectionbox = document.getElementById("winddirection")
+                winddirectionbox.style.display = 'inline-block'
+                winddirectionbox.style.transform = `rotate(${data.wind_direction_10m}deg)`;
             })
             .catch((error) => {
                 console.error(error);
@@ -68,6 +77,7 @@ fetch("citydata.json")
 
         //Fonction lorsque réponse choisie
         let allButtons = anwsersBox.querySelectorAll('button')
+        let playButton = document.getElementById('play-button')
         function checkAnwser(element) {
             if (isanwser == false) {
                 if (element.querySelector('span').innerHTML == choosedcity.name) {
@@ -80,8 +90,14 @@ fetch("citydata.json")
                     })
                 }
                 isanwser = true
+                playButton.classList.remove('hidden')
             }
         }
+
+        //Fonction rejouer
+        playButton.addEventListener('click', function () {
+            window.location.reload()
+        })
 
     })
     .catch((error) => {
