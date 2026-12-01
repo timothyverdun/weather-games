@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="">
 </head>
+
 <body>
     <header><a href="index.html"><- back to homepage</a></header>
     <main>
@@ -26,24 +28,43 @@
         <div id="anwsersBox"></div>
         <button class="hidden" id="play-button">Rejouer</button>
     </main>
-<style>
-    .false-button {
-        background-color: red;
-    }
-    .true-button {
-        background-color: green;
-    }
-    .hidden{
-        display: none;
-    }
+    <style>
+        .false-button {
+            background-color: red;
+        }
 
-    .city-info {
-        display: flex;
-    }
-    .city-info p {
-        border: 2px solid grey;
-    }
-</style>
+        .true-button {
+            background-color: green;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .city-info {
+            display: flex;
+        }
+
+        .city-info p {
+            border: 2px solid grey;
+        }
+
+        #anwsersBox {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        #anwsersBox button {
+            width: 100%;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid grey;
+            box-shadow: 2px 2px 15px darkgrey;
+            transition: all 0.3s ease-out;
+        }
+    </style>
     <script src="scripts/cityguess.js"></script>
 </body>
+
 </html>

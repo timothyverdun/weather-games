@@ -1,0 +1,25 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF8EB;
+    font-family: sans-serif;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+header {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+footer {
+    margin-top: auto;
+}
+

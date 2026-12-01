@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,11 @@
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="icon" href="img/icon.png">
 </head>
+
 <body>
+    <header>
+        <p><span>23</span>°C</p>
+    </header>
     <main>
         <h1>Weather Games</h1>
         <p>Chose a game to play</p>
@@ -20,7 +25,33 @@
     <footer>
         <a href="legal.html">Legal notice</a>
     </footer>
+    <style>
+        ul {
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
 
+        li {
+            flex: 1;
+            min-width: 300px;
+            list-style: none;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: inset 5px 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: #0093F6;
+            text-align: center;
+        }
+
+        li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5em;
+        }
+    </style>
     <script src="scripts/script.js"></script>
 </body>
+
 </html>
