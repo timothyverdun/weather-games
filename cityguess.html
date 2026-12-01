@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guess the city | Weather Games</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/styles.css">
     <link rel="icon" href="">
 </head>
 
@@ -18,13 +18,14 @@
         </div>
 
         <div class="city-info">
-            <p>Temperature <span id="temperature"></span>°C</p>
+            <p><span id="temperature"></span>°C</p>
             <p><span id="isday"></span></p>
-            <p>Precipations <span id="precipitation"></span></p>
-            <p>Humidity <span id="humidity"></span>%</p>
-            <p>Wind speed <span id="windspeed"></span>km/h</p>
-            <p>Wind direction <span id="winddirection">↑</span></p>
+            <p>Precipations <br><span id="precipitation"></span></p>
+            <p>Humidity <br><span id="humidity"></span>%</p>
+            <p>Wind speed <br><span id="windspeed"></span>km/h</p>
+            <p>Wind direction <br><span id="winddirection">↑</span></p>
         </div>
+        <hr>
         <div id="anwsersBox"></div>
         <button class="hidden" id="play-button">Rejouer</button>
     </main>
@@ -42,11 +43,27 @@
         }
 
         .city-info {
-            display: flex;
+            display: grid;
+            text-align: center;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 20px;
         }
 
         .city-info p {
             border: 2px solid grey;
+            grid-column: span 2;
+            margin: 0;
+            border-radius: 5px;
+            padding: 20px;
+        }
+
+        .city-info p:first-child {
+            grid-column: span 4;
+        }
+
+        .city-info p:nth-child(2), .city-info p:nth-child(3) {
+grid-column: span 1;
         }
 
         #anwsersBox {
@@ -59,8 +76,8 @@
             width: 100%;
             padding: 20px;
             border-radius: 15px;
-            border: 2px solid grey;
-            box-shadow: 2px 2px 15px darkgrey;
+            border: none;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease-out;
         }
     </style>
