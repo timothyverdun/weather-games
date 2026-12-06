@@ -5,28 +5,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Games | Play weather games </title>
-    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="./styles/styles.css">
     <link rel="icon" href="img/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barriecito&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <header>
-        <p><span>23</span>°C</p>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="./index.html" class="logo" aria-label="Weather Games, accueil">23°C</a>
+
+            <nav class="nav" aria-label="Navigation principale">
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Ouvrir le menu">
+                    <svg class="icon icon--burger" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M0 4h34M0 17h34M0 30h34" />
+                    </svg>
+                    <svg class="icon icon--close" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M4 4l26 26M30 4L4 30" />
+                    </svg>
+                </button>
+
+                <ul class="nav__list" id="nav-menu">
+                    <li><a href="./cityguess.html">Guess the city</a></li>
+                    <li><a href="./pinthetemp.html">Pin the temperature</a></li>
+                    <li><a href="./weatherguess.html">Guess the weather</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
     <main>
-        <h1>Weather Games</h1>
-        <p>Chose a game to play</p>
-        <ul>
-            <li><a href="cityguess.html">Guess the city</a></li>
-            <li><a href="pinthetemp.html">Pin the temperature</a></li>
-            <li><a href="weatherguess.html">Guess the weather</a></li>
+        <h1 class="title">Weather Games</h1>
+        <p>Choose a game to play</p>
+        <ul class="games">
+            <li class="game"><a href="cityguess.html">Guess the city</a></li>
+            <li class="game"><a href="pinthetemp.html">Pin the temperature</a></li>
+            <li class="game"><a href="weatherguess.html">Guess the weather</a></li>
         </ul>
     </main>
     <footer>
         <a href="legal.html">Legal notice</a>
     </footer>
     <style>
-        ul {
+        .title{
+            font-family: "Barriecito", system-ui;
+            font-size: 3rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .games {
             padding: 0;
             display: flex;
             justify-content: center;
@@ -34,7 +63,7 @@
             flex-wrap: wrap;
         }
 
-        li {
+        .game {
             flex: 1;
             min-width: 300px;
             list-style: none;
@@ -45,13 +74,14 @@
             text-align: center;
         }
 
-        li a {
+        .game a {
             color: white;
             text-decoration: none;
             font-size: 1.5em;
         }
     </style>
-    <script src="scripts/script.js"></script>
+    <script src="./scripts/script.js"></script>
+    <script src="./scripts/header.js"></script>
 </body>
 
 </html>
