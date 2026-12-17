@@ -49,35 +49,203 @@
         <a href="legal.html">Legal notice</a>
     </footer>
     <style>
-        .title{
+        .site-header .logo {
             font-family: "Barriecito", system-ui;
-            font-size: 3rem;
-            text-align: center;
-            font-weight: 500;
+            font-weight: 400;
+            font-size: 1.85rem;
+            letter-spacing: 0.01em;
         }
-        .games {
-            padding: 0;
+
+        body:has(.games) {
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            flex-direction: column;
         }
 
-        .game {
+        main:has(.games) {
+            position: relative;
             flex: 1;
-            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 72rem;
+            margin-inline: auto;
+            padding: 1.35rem 1.4rem 2.5rem;
+        }
+
+        main:has(.games)>p {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        main:has(.games) .title {
+            position: relative;
+            isolation: isolate;
+            width: 3.72em;
+            max-width: calc(100% - 1.25rem);
+            margin: 1.7rem auto 2.2rem;
+            font-family: "Barriecito", system-ui;
+            font-size: clamp(3.35rem, 17.6vw, 4.85rem);
+            font-weight: 400;
+            line-height: 1.16;
+            text-align: center;
+            color: #111;
+        }
+
+
+        main:has(.games) .title::before {
+            content: "☁";
+            position: absolute;
+            z-index: -1;
+            right: -0.4em;
+            bottom: -0.3em;
+            color: #0aa5ff;
+            animation: move-cloud 3s ease-in-out infinite;
+        }
+
+        @keyframes move-cloud {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        main:has(.games) .title::after {
+            content: "☀";
+            position: absolute;
+            z-index: -1;
+            left: -0.5em;
+            top: -0.2em;
+            color: #ffc20a;
+            animation: rotate-sun 20s linear infinite;
+        }
+
+        @keyframes rotate-sun {
+            from {
+                transform: rotate(0);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        main:has(.games) .games {
+            width: min(100%, 22.5rem);
+            margin: 0;
+            padding: 0;
             list-style: none;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: inset 5px 5px 15px rgba(0, 0, 0, 0.2);
-            background-color: #0093F6;
+            display: flex;
+            flex-direction: column;
+            gap: 1.05rem;
+        }
+
+        main:has(.games) .game {
+            border-radius: 0.6rem;
+            text-align: center;
+            box-shadow: inset 0 0 0.65rem rgba(0, 0, 0, 0.16);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        main:has(.games) .game:nth-child(1) {
+            background-color: #0094f6;
+        }
+
+        main:has(.games) .game:nth-child(2) {
+            background-color: #f5c400;
+        }
+
+        main:has(.games) .game:nth-child(3) {
+            background-color: #e36c12;
+        }
+
+        main:has(.games) .game a {
+            display: block;
+            padding: 1.05rem 1rem 1.25rem;
+            color: #fff;
+            text-decoration: none;
+            font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+            font-weight: 650;
+            letter-spacing: 0.01em;
+            border-radius: inherit;
+        }
+
+        main:has(.games) .game:hover {
+            filter: brightness(1.05);
+            transform: scale(1.03);
+        }
+
+        main:has(.games) .game:active {
+            transform: translateY(1px);
+        }
+
+        main:has(.games) .game a:focus-visible {
+            outline: 2px solid #111;
+            outline-offset: 3px;
+        }
+
+        body:has(.games) footer {
+            padding: 0 1rem 1.25rem;
             text-align: center;
         }
 
-        .game a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.5em;
+        body:has(.games) footer a {
+            color: #222;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 48rem) {
+            main:has(.games) {
+                padding-top: 2.25rem;
+            }
+
+            main:has(.games) .title {
+                font-size: 5.6rem;
+                margin-top: 2.4rem;
+                margin-bottom: 3rem;
+            }
+
+            main:has(.games) .games {
+                width: min(100%, 28rem);
+                gap: 1.25rem;
+            }
+
+            main:has(.games) .game a {
+                font-size: 1.55rem;
+                padding: 1.2rem 1.25rem 1.45rem;
+            }
+        }
+
+        @media (min-width: 64rem) {
+            main:has(.games) .games {
+                flex-direction: row;
+                align-items: stretch;
+                width: min(100%, 58rem);
+            }
+
+            main:has(.games) .game {
+                flex: 1;
+            }
+
+            main:has(.games) .game a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 4.6rem;
+            }
         }
     </style>
     <script src="./scripts/script.js"></script>
