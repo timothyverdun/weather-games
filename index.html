@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Games | Play weather games </title>
     <link rel="stylesheet" href="./styles/styles.css">
-    <link rel="icon" href="img/icon.png">
+    <link rel="icon" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barriecito&display=swap" rel="stylesheet">
@@ -15,7 +15,10 @@
 <body>
     <header class="site-header">
         <div class="site-header__inner">
-            <a href="./index.html" class="logo" aria-label="Weather Games, accueil">23°C</a>
+            <a href="./index.html" class="logo" aria-label="Weather Games: Home">
+                <img src="./assets/logo.png" aria-label="Home">
+                <span>Weather Games</span>
+            </a>
 
             <nav class="nav" aria-label="Navigation principale">
                 <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
@@ -49,13 +52,6 @@
         <a href="legal.html">Legal notice</a>
     </footer>
     <style>
-        .site-header .logo {
-            font-family: "Barriecito", system-ui;
-            font-weight: 400;
-            font-size: 1.85rem;
-            letter-spacing: 0.01em;
-        }
-
         body:has(.games) {
             display: flex;
             flex-direction: column;
