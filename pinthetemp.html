@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather game, atteint la température</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Pin the temperature | Weather Games</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/pinthetemp.css">
     <link rel="icon" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +14,58 @@
 </head>
 
 <body>
-    <header><a href="index.html">Retour page d'acceuil</a></header>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="./index.html" class="logo" aria-label="Weather Games: Home">
+                <img src="./assets/logo.png" aria-label="Home">
+                <span>Weather Games</span>
+            </a>
+
+            <nav class="nav" aria-label="Navigation principale">
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Ouvrir le menu">
+                    <svg class="icon icon--burger" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M0 4h34M0 17h34M0 30h34" />
+                    </svg>
+                    <svg class="icon icon--close" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M4 4l26 26M30 4L4 30" />
+                    </svg>
+                </button>
+
+                <ul class="nav__list" id="nav-menu">
+                    <li><a href="./cityguess.html">Guess the city</a></li>
+                    <li><a href="./pinthetemp.html">Pin the temperature</a></li>
+                    <li><a href="./weatherguess.html">Guess the weather</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <a href="./index.html" class="back-link">← Back to home</a>
+
+        <h1 class="title">Pin the temperature</h1>
+        <p>Add up to <span id="max-cities">5</span> cities to get as close as possible to the target temperature.</p>
+
+        <!-- Infos de la partie -->
+        <div class="game-info">
+            <p class="start-box">Start <br><span id="start-temp">–</span> °C <br><span id="start-city">Loading...</span></p>
+            <p class="total-box">Total <br><span id="total">–</span> °C <br><span id="nb-cities">0</span> / <span id="max-choices">5</span> cities</p>
+            <p class="target-box">Target <br><span id="target">–</span> °C</p>
+        </div>
+        <hr>
+
+        <!-- Les boutons des villes sont ajoutés par pinthetemp.js -->
+        <div id="cities-box"></div>
+
+        <p id="result" aria-live="polite"></p>
+
+        <div class="game-actions">
+            <button type="button" id="stop-button" class="play-button" disabled>Stop here</button>
+            <button type="button" id="replay-button" class="play-button" disabled>New game</button>
+        </div>
+    </main>
     <script src="scripts/pinthetemp.js"></script>
+    <script src="scripts/header.js"></script>
 </body>
 
 </html>
