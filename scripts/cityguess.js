@@ -22,10 +22,10 @@ fetch("citydata.json")
             response.splice(index, 1)
         }
         console.log(cities)
-        const choosedindex = getRandomInt(0, 3)
-        let choosedcity = cities[choosedindex]
-        let citylat = choosedcity.lat
-        let citylong = choosedcity.long
+        const chosenindex = getRandomInt(0, 3)
+        let chosencity = cities[chosenindex]
+        let citylat = chosencity.lat
+        let citylong = chosencity.long
 
         // Récupérer et afficher les informations météo
         let data;
@@ -111,11 +111,11 @@ fetch("citydata.json")
         let playButton = document.getElementById('play-button')
         function checkAnwser(element) {
             if (isanwser == false) {
-                if (element.querySelector('span').innerHTML == choosedcity.name) {
+                if (element.querySelector('span').innerHTML == chosencity.name) {
                     element.classList.add('true-button')
                 } else {
                     allButtons.forEach((e) => {
-                        if (e.querySelector('span').innerHTML == choosedcity.name) {
+                        if (e.querySelector('span').innerHTML == chosencity.name) {
                             e.classList.add('true-button')
                         } element.classList.add('false-button')
                     })
