@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guess the city | Weather Games</title>
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/cityguess.css">
     <link rel="icon" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,81 +58,8 @@
         </div>
         <hr>
         <div id="answers-box"></div>
-        <button class="hidden play-button" id="play-button">Rejouer</button>
+        <button class="hidden play-button" id="play-button">REPLAY</button>
     </main>
-    <style>
-        .false-button {
-            background-color: #ae1807;
-            color: white;
-        }
-
-        .true-button {
-            background-color: #008000;
-            color: white;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .city-info {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .city-info p span:not(#is-day) {
-            font-size: 2em;
-        }
-
-        .humidity-box,
-        .wind-box,
-        .direction-box {
-
-            grid-column: span 2;
-        }
-
-        .temp-box {
-            grid-column: span 4;
-        }
-
-        .day-box,
-        .precipitation-box {
-            grid-column: span 1;
-        }
-
-        /* Box jour/nuit */
-
-        .night {
-            background-color: rgb(0, 0, 40);
-            color: white;
-        }
-
-        .day {
-            background-color: #f5c400;
-        }
-
-        #day-icon {
-            margin-bottom: 5px;
-        }
-
-        /* Box styles */
-
-        .humidity-box {
-            background-color: rgba(0, 148, 246, 0.5);
-        }
-
-        .precipitation-box {
-            background-color: rgba(0, 148, 246, 0.8);
-        }
-
-        .wind-box {
-            background-color: rgba(0, 148, 246, 0.3);
-        }
-
-        .direction-box {
-            background-color: rgba(0, 148, 246, 1);
-            color: white;
-        }
-    </style>
     <script src="./scripts/cityguess.js"></script>
     <script src="./scripts/header.js"></script>
 </body>

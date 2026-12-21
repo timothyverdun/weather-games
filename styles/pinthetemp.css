@@ -1,3 +1,7 @@
+main{
+    text-align: center;
+}
+
 .game-info {
     grid-template-columns: repeat(3, 1fr);
 }

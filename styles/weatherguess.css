@@ -1,3 +1,7 @@
+main{
+    text-align: center;
+}
+
 /*** Input Range ***/
 input[type="range"] {
     -webkit-appearance: none;
