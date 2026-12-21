@@ -18,43 +18,26 @@ function arrondir(nombre) {
     return Math.round(nombre * 10) / 10
 }
 
-let titre = document.createElement("h1")
-titre.innerHTML = "Pin the temperature"
-document.body.appendChild(titre)
+// Éléments de pinthetemp.html
+let texteVilleDepart = document.getElementById("start-city")
+let texteTempDepart = document.getElementById("start-temp")
+let texteCible = document.getElementById("target")
+let texteTotal = document.getElementById("total")
+let texteNbChoix = document.getElementById("nb-cities")
+let boiteVilles = document.getElementById("cities-box")
+let texteResultat = document.getElementById("result")
+let boutonStop = document.getElementById("stop-button")
+let boutonRejouer = document.getElementById("replay-button")
 
-let regles = document.createElement("p")
-regles.innerHTML = "Ajouter les villes pour atteindre la T° moyenne " + maxChoix 
-document.body.appendChild(regles)
+document.getElementById("max-cities").innerHTML = maxChoix
+document.getElementById("max-choices").innerHTML = maxChoix
 
-let texteDepart = document.createElement("p")
-texteDepart.innerHTML = "Loading..."
-document.body.appendChild(texteDepart)
-
-let texteCible = document.createElement("p")
-document.body.appendChild(texteCible)
-
-let texteTotal = document.createElement("p")
-document.body.appendChild(texteTotal)
-
-let boiteVilles = document.createElement("div")
-document.body.appendChild(boiteVilles)
-
-let boutonStop = document.createElement("button")
-boutonStop.innerHTML = "Stop here"
 boutonStop.addEventListener("click", () => {
     finDePartie()
 })
-document.body.appendChild(boutonStop)
-
-let boutonRejouer = document.createElement("button")
-boutonRejouer.innerHTML = "New game"
 boutonRejouer.addEventListener("click", () => {
     nouvellePartie()
 })
-document.body.appendChild(boutonRejouer)
-
-let texteResultat = document.createElement("p")
-document.body.appendChild(texteResultat)
 
 fetch("citydata.json")
     .then((response) => {
@@ -142,10 +125,12 @@ function nouvellePartie() {
     nbChoix = 0
     partieFinie = false
 
-    texteDepart.innerHTML = "Start: " + villeDepart.name + " (" + villeDepart.country + ") : " + villeDepart.temperature + " °C"
-    texteCible.innerHTML = "Target: " + cible + " °C"
+    texteVilleDepart.innerHTML = villeDepart.name + " (" + villeDepart.country + ")"
+    texteTempDepart.innerHTML = villeDepart.temperature
+    texteCible.innerHTML = cible
     texteResultat.innerHTML = ""
     boutonStop.disabled = false
+    boutonRejouer.disabled = false
 
 
     boiteVilles.innerHTML = ""
@@ -170,6 +155,7 @@ function choisirVille(ville, bouton) {
     nbChoix = nbChoix + 1
     bouton.innerHTML = ville.name + " (" + ville.temperature + " °C)"
     bouton.disabled = true
+    bouton.classList.add("chosen")
     afficherTotal()
 
     if (nbChoix == maxChoix) {
@@ -178,7 +164,8 @@ function choisirVille(ville, bouton) {
 }
 
 function afficherTotal() {
-    texteTotal.innerHTML = "Total: " + total + " °C (" + nbChoix + " / " + maxChoix + " cities)"
+    texteTotal.innerHTML = total
+    texteNbChoix.innerHTML = nbChoix
 }
 
 

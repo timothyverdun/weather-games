@@ -1,0 +1,61 @@
+.game-info {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+#start-temp,
+#total,
+#target {
+    font-size: 2em;
+}
+
+.start-box {
+    background-color: rgba(0, 148, 246, 0.5);
+}
+
+.total-box {
+    background-color: #f5c400;
+}
+
+.target-box {
+    background-color: #ae1807;
+    color: white;
+}
+
+#cities-box {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+#cities-box button {
+    padding: 12px 5px;
+    color: black;
+    cursor: pointer;
+}
+
+#cities-box button:disabled,
+.game-actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+}
+
+#cities-box button.chosen {
+    background-color: #008000;
+    color: white;
+    opacity: 1;
+}
+
+#result {
+    min-height: 1.5em;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    .game-info p {
+        padding: 12px 5px;
+    }
+
+    #cities-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
