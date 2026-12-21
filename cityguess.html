@@ -6,36 +6,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guess the city | Weather Games</title>
     <link rel="stylesheet" href="styles/styles.css">
-    <link rel="icon" href="">
+    <link rel="icon" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barriecito&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
-    <header><a href="index.html"><- back to homepage</a></header>
-    <main>
-        <div class="title">
-            <h1>Guess the city</h1>
-            <p>based on the current weather, choose which city corresponds to it.</p>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="./index.html" class="logo" aria-label="Weather Games: Home">
+                <img src="./assets/logo.png" aria-label="Home">
+                <span>Weather Games</span>
+            </a>
+
+            <nav class="nav" aria-label="Navigation principale">
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
+                    aria-label="Ouvrir le menu">
+                    <svg class="icon icon--burger" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M0 4h34M0 17h34M0 30h34" />
+                    </svg>
+                    <svg class="icon icon--close" viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M4 4l26 26M30 4L4 30" />
+                    </svg>
+                </button>
+
+                <ul class="nav__list" id="nav-menu">
+                    <li><a href="./cityguess.html">Guess the city</a></li>
+                    <li><a href="./pinthetemp.html">Pin the temperature</a></li>
+                    <li><a href="./weatherguess.html">Guess the weather</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
+    <main>
+        <a href="./index.html" class="back-link">← Back to home</a>
+
+        <h1 class="title">Guess the city</h1>
+        <p>based on the current weather, choose which city corresponds to it.</p>
+
 
         <div class="city-info">
-            <p><span id="temperature"></span>°C</p>
-            <p><span id="isday"></span></p>
-            <p>Precipations <br><span id="precipitation"></span></p>
-            <p>Humidity <br><span id="humidity"></span>%</p>
-            <p>Wind speed <br><span id="windspeed"></span>km/h</p>
-            <p>Wind direction <br><span id="winddirection">↑</span></p>
+            <p class="temp-box"><span id="temperature"></span>°C</p>
+            <p class="day-box"><i id="day-icon" class="fa-solid fa-2x"></i><span id="isday"></span></p>
+            <p class="precipitation-box">Precipations <br><span id="precipitation"></span></p>
+            <p class="humidity-box">Humidity <br><span id="humidity"></span>%</p>
+            <p class="wind-box">Wind speed <br><span id="windspeed"></span>km/h</p>
+            <p class="direction-box">Wind direction <br><span id="winddirection">↑</span></p>
         </div>
         <hr>
         <div id="anwsersBox"></div>
-        <button class="hidden" id="play-button">Rejouer</button>
+        <button class="hidden play-button" id="play-button">Rejouer</button>
     </main>
     <style>
         .false-button {
-            background-color: red;
+            background-color: #ae1807;
+            color: white;
         }
 
         .true-button {
-            background-color: green;
+            background-color: #008000;
+            color: white;
         }
 
         .hidden {
@@ -45,28 +77,42 @@
         .city-info {
             display: grid;
             text-align: center;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
-  margin-bottom: 20px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
         }
 
         .city-info p {
-            border: 2px solid grey;
-            grid-column: span 2;
             margin: 0;
             border-radius: 5px;
             padding: 20px;
         }
 
-        .city-info p:first-child {
+        .city-info p span:not(#isday) {
+            font-size: 2em;
+        }
+
+        .humidity-box,
+        .wind-box,
+        .direction-box {
+
+            grid-column: span 2;
+        }
+
+        .temp-box {
             grid-column: span 4;
         }
 
-        .city-info p:nth-child(2), .city-info p:nth-child(3) {
-grid-column: span 1;
+        .day-box,
+        .precipitation-box {
+            grid-column: span 1;
         }
 
         #anwsersBox {
+            margin-top: 20px;
+            margin-bottom: 10px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 10px;
@@ -75,10 +121,54 @@ grid-column: span 1;
         #anwsersBox button {
             width: 100%;
             padding: 20px;
-            border-radius: 15px;
             border: none;
-            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease-out;
+            font-weight: bold;
+
+            font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+            border-radius: 0.6rem;
+            text-align: center;
+            box-shadow: inset 0 0 0.65rem rgba(0, 0, 0, 0.16);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        #anwsersBox button:hover {
+
+            filter: brightness(1.05);
+            transform: scale(1.03);
+        }
+
+        /* Box jour/nuit */
+
+        .night {
+            background-color: rgb(0, 0, 40);
+            color: white;
+        }
+
+        .day {
+            background-color: #f5c400;
+        }
+
+        #day-icon {
+            margin-bottom: 5px;
+        }
+
+        /* Box styles */
+
+        .humidity-box {
+            background-color: rgba(0, 148, 246, 0.5);
+        }
+
+        .precipitation-box {
+            background-color: rgba(0, 148, 246, 0.8);
+        }
+
+        .wind-box {
+            background-color: rgba(0, 148, 246, 0.3);
+        }
+
+        .direction-box {
+            background-color: rgba(0, 148, 246, 1);
+            color: white;
         }
     </style>
     <script src="scripts/cityguess.js"></script>

@@ -42,14 +42,45 @@ fetch("citydata.json")
                 data = response.current
                 console.log(data);
 
-                document.getElementById("temperature").innerHTML = data.temperature_2m
-                let isdaybox = document.getElementById("isday")
+                const t = data.temperature_2m;
+                document.getElementById("temperature").textContent = t;
+
+                let boxcolor;
+                let textcolor;
+
+                if (t < -20) {
+                    boxcolor = "#082e80";
+                    textcolor = "white";
+                } else if (t < 0) {
+                    boxcolor = "#1d6fe5";
+                    textcolor = "white";
+                } else if (t < 10) {
+                    boxcolor = "#8ecae6";
+                } else if (t < 20) {
+                    boxcolor = "#ffd166";
+                } else if (t < 30) {
+                    boxcolor = "#e68d1a";
+                } else {
+                    boxcolor = "#ae1807";
+                    textcolor = "white";
+                }
+                const tempbox = document.querySelector(".temp-box");
+                tempbox.style.backgroundColor = boxcolor;
+                tempbox.style.color = textcolor;
+
+                let isdaytxt = document.getElementById("isday")
+                let isdaybox = document.querySelector('.day-box')
+                let iconEl = document.getElementById("day-icon")
                 switch (data.is_day) {
-                    case 0: isdaybox.innerHTML = 'Night';
-                    break;
-                    case 1: isdaybox.innerHTML = 'Day'
-                    break;
-                    default : isdaybox.innerHTML = '-'
+                    case 0: isdaytxt.innerHTML = 'Night'
+                        isdaybox.classList.add('night')
+                        iconEl.className = "fa-solid fa-moon fa-2x"
+                        break;
+                    case 1: isdaytxt.innerHTML = 'Day'
+                        isdaybox.classList.add('day')
+                        iconEl.className = "fa-solid fa-sun fa-2x"
+                        break;
+                    default: isdaybox.innerHTML = '-'
                 }
                 document.getElementById("precipitation").innerHTML = data.precipitation
                 document.getElementById("humidity").innerHTML = data.relative_humidity_2m
