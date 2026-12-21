@@ -91,7 +91,7 @@ header {
     padding: 20px;
 }
 
-#anwsersBox,
+#answers-box,
 #cities-box {
     margin-top: 20px;
     margin-bottom: 10px;
@@ -100,7 +100,7 @@ header {
     gap: 10px;
 }
 
-#anwsersBox button,
+#answers-box button,
 #cities-box button {
     width: 100%;
     padding: 20px;
@@ -113,7 +113,7 @@ header {
     transition: transform 0.15s ease, filter 0.15s ease;
 }
 
-#anwsersBox button:hover,
+#answers-box button:hover,
 #cities-box button:hover {
     filter: brightness(1.05);
     transform: scale(1.03);

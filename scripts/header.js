@@ -3,7 +3,7 @@ const menu = document.querySelector('.nav__list');
 
 function setMenu(open) {
     toggle.setAttribute('aria-expanded', open);
-    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.classList.toggle('is-open', open);
 }
 

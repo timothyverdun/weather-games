@@ -60,10 +60,10 @@ fetch("citydata.json")
             longitudes = longitudes + villes[i].long
         }
 
-        let apiurl = "https://archive-api.open-meteo.com/v1/archive?latitude=" + latitudes + "&longitude=" + longitudes + "&start_date=" + annee + "-01-01&end_date=" + annee + "-12-31&daily=temperature_2m_mean"
-        console.log(apiurl)
+        let apiUrl = "https://archive-api.open-meteo.com/v1/archive?latitude=" + latitudes + "&longitude=" + longitudes + "&start_date=" + annee + "-01-01&end_date=" + annee + "-12-31&daily=temperature_2m_mean"
+        console.log(apiUrl)
 
-        fetch(apiurl)
+        fetch(apiUrl)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error(`Erreur HTTP : ${response.status}`);
