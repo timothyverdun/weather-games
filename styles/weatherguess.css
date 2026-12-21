@@ -1,0 +1,147 @@
+/*** Input Range ***/
+input[type="range"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    -webkit-writing-mode: vertical-lr;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    height: 15rem;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(#ae1807, #e68d1a, #ebf8e1, #3f87a6, #082e80);
+    border-radius: 50px;
+    width: 2rem;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 4px solid #000000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/*(pour firefox)*/
+input[type="range"]::-moz-range-track {
+    background: linear-gradient(#ae1807, #e68d1a, #ebf8e1, #3f87a6, #082e80);
+    border-radius: 50px;
+    border: none;
+    width: 2rem;
+}
+
+input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: transparent;
+    border: 4px solid #000000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/*** Carte de résultat ***/
+#result {
+    min-height: 9rem;
+    display: flex;
+    justify-content: center;
+}
+
+.result-card {
+    --accent: #888;
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.result-card--great {
+    --accent: #2e9e4f;
+}
+
+.result-card--good {
+    --accent: #6aa84f;
+}
+
+.result-card--ok {
+    --accent: #b7791f;
+}
+
+.result-card--bad {
+    --accent: #e67e22;
+}
+
+.result-card--terrible {
+    --accent: #c0392b;
+}
+
+.result-card__verdict {
+    margin: 0 0 0.75rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.result-card__stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 0;
+}
+
+.result-card__stats p:first-child {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+}
+
+.result-card__stats p:last-child {
+    margin: 0.15rem 0 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+
+
+#city {
+    font-family: "Barriecito", system-ui;
+    font-size: 25pt;
+    margin-top: 0;
+    min-height: 1.3em;
+}
+
+
+/*** RESPONSIVE ***/
+@media (min-width: 768px) {
+    input[type="range"] {
+        -webkit-writing-mode: horizontal-tb;
+        writing-mode: horizontal-tb;
+        direction: ltr;
+        width: min(40rem, 90%);
+        height: 2rem;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+        background: linear-gradient(to right, #082e80, #3f87a6, #ebf8e1, #e68d1a, #ae1807);
+        width: 100%;
+        height: 2rem;
+    }
+
+    input[type="range"]::-moz-range-track {
+        background: linear-gradient(to right, #082e80, #3f87a6, #ebf8e1, #e68d1a, #ae1807);
+        width: 100%;
+        height: 2rem;
+    }
+
+    #result {
+        min-height: 8rem;
+    }
+}

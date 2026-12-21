@@ -35,16 +35,16 @@ function verify() {
             <p class="result-card__verdict">${text}</p>
             <dl class="result-card__stats">
                 <div>
-                    <dt>Actual</dt>
-                    <dd>${realTemperature} °C</dd>
+                    <p>Actual</p>
+                    <p>${realTemperature} °C</p>
                 </div>
                 <div>
-                    <dt>Your guess</dt>
-                    <dd>${guess.toFixed(1)} °C</dd>
+                    <p>Your guess</p>
+                    <p>${guess.toFixed(1)} °C</p>
                 </div>
                 <div>
-                    <dt>Difference</dt>
-                    <dd>${diff.toFixed(1)} °C</dd>
+                    <p>Difference</p>
+                    <p>${diff.toFixed(1)} °C</p>
                 </div>
             </dl>
         </div>
